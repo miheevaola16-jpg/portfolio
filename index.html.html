@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ольга — портфолио</title>
+    <style>
+        /* ===== ПЕРЕМЕННЫЕ ===== */
+        :root {
+            --bg-body: #1c1c1e;
+            --bg-card: #2c2c2e;
+            --text-primary: #ffffff;
+            --text-secondary: #d1d1d6;
+            --text-muted: #98989e;
+            --border-color: #3a3a3c;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --accent: #007aff;
+        }
+
+        body.light-theme {
+            --bg-body: #f5f5f7;
+            --bg-card: #ffffff;
+            --text-primary: #1c1c1e;
+            --text-secondary: #3a3a3c;
+            --text-muted: #6e6e73;
+            --border-color: #d1d1d6;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+            font-weight: 300;
+            background: var(--bg-body);
+            padding: 24px;
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        .card {
+            max-width: 760px;
+            width: 100%;
+            background: var(--bg-card);
+            border-radius: 28px;
+            padding: 48px 40px 40px;
+            box-shadow: var(--shadow);
+            transition: background 0.4s, box-shadow 0.4s;
+            position: relative;
+        }
+
+        /* ===== КНОПКА ТЕМЫ (в углу карточки) ===== */
+        .theme-toggle {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            opacity: 0.5;
+        }
+
+            .theme-toggle:hover {
+                opacity: 1;
+                color: var(--text-secondary);
+                background: rgba(255, 255, 255, 0.04);
+            }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 20px auto;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: border 0.4s;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            letter-spacing: 0.3px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            transition: border 0.4s;
+        }
+
+        p, li {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            transition: color 0.4s;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            padding: 0;
+            margin-top: 4px;
+        }
+
+            .skill-list li {
+                font-size: 0.95rem;
+                color: var(--text-secondary);
+                position: relative;
+                padding-left: 16px;
+            }
+
+                .skill-list li::before {
+                    content: "•";
+                    position: absolute;
+                    left: 0;
+                    color: var(--accent);
+                    font-weight: 300;
+                }
+
+        .project-tag {
+            display: inline-block;
+            background: var(--border-color);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-right: 8px;
+            margin-top: 8px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+            .project-tag:hover {
+                background: var(--accent);
+                color: #ffffff;
+            }
+
+        /* ===== ЛАЙК ===== */
+        .like-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .like-btn {
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 0;
+            line-height: 1;
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+            .like-btn:hover {
+                opacity: 0.8;
+            }
+
+            .like-btn.liked {
+                opacity: 1;
+                filter: grayscale(0);
+            }
+
+            .like-btn:active {
+                transform: scale(0.85);
+            }
+
+        .like-count {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            min-width: 30px;
+        }
+
+        /* Контакты */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            margin-top: 6px;
+            align-items: baseline;
+        }
+
+        .contact-label {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.95rem;
+            min-width: 50px;
+        }
+
+        .contact-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+            border-bottom: 1px solid transparent;
+            transition: 0.2s;
+            word-break: break-all;
+        }
+
+            .contact-item:hover {
+                border-bottom-color: var(--accent);
+                color: var(--text-primary);
+            }
+
+        .footer-note {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 18px;
+            letter-spacing: 0.5px;
+            transition: border 0.4s;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+            .cta-btn:hover {
+                opacity: 0.85;
+                transform: scale(1.02);
+            }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 28px 18px 32px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            .subhead {
+                font-size: 1rem;
+                margin-bottom: 24px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            .skill-list {
+                gap: 8px 14px;
+            }
+
+            .contact-row {
+                gap: 12px 20px;
+            }
+
+            .theme-toggle {
+                top: 12px;
+                right: 14px;
+                font-size: 0.6rem;
+                opacity: 0.4;
+            }
+
+            .like-btn {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <!-- Кнопка темы в углу -->
+        <button class="theme-toggle" id="themeToggle">Сменить тему</button>
+
+        <img class="avatar" src="https://sun9-36.userapi.com/s/v1/ig2/cgLFX6x1CCjWYvXI2YrHoCOijltR8qr19Xufz0CUVsFIe1tGlE9XidQ9T_OkEVq7cVNVc5t5H3pqbCN0J_tyeVIA.jpg?quality=95&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1920x2560&from=bu&u=r18U9L-UScl7jnPaQUXe4VWJeBl0ahpVweAyna8PH9M&cs=1920x0" alt="Аватарка Ольги" />
+
+        <h1>Ольга</h1>
+        <div class="subhead">Студентка 2 курса · Начинающий веб-разработчик</div>
+
+        <!-- Обо мне -->
+        <div class="section">
+            <h2>Обо мне</h2>
+            <p>
+                Я учусь на втором курсе и уже прошла путь от полного нуля до понимания структуры веб-страниц. Сейчас осваиваю JavaScript, чтобы делать сайты живыми. Мечтаю создавать полезные и красивые проекты.
+            </p>
+        </div>
+
+        <!-- Что я изучаю -->
+        <div class="section">
+            <h2>Что я изучаю</h2>
+            <ul class="skill-list">
+                <li>HTML5 / CSS3</li>
+                <li>Основы JavaScript</li>
+                <li>Адаптивная вёрстка</li>
+                <li>Работа с Git</li>
+                <li>Дизайн интерфейсов (UI/UX)</li>
+            </ul>
+            <p style="margin-top: 14px; font-size: 0.9rem; opacity: 0.7;">
+                Пока учусь, но с каждым днём становлюсь увереннее.
+            </p>
+        </div>
+
+        <!-- Мои проекты -->
+        <div class="section">
+            <h2>Мои проекты</h2>
+            <p style="margin-bottom: 8px;">
+                Скоро здесь появятся мои первые работы. А пока — этот сайт и есть мой первый проект!
+            </p>
+            <div>
+                <span class="project-tag">Сайт-визитка</span>
+                <span class="project-tag">Адаптивный макет</span>
+            </div>
+
+            <!-- ЛАЙК (0 по умолчанию) -->
+            <div class="like-section">
+                <button class="like-btn" id="likeBtn">❤️</button>
+                <span class="like-count" id="likeCount">0</span>
+            </div>
+        </div>
+
+        <!-- Контакты -->
+        <div class="section">
+            <h2>Контакты</h2>
+            <div class="contact-row">
+                <span class="contact-label">Email:</span>
+                <a class="contact-item" href="mailto:miheevaola16@gmail.com">miheevaola16@gmail.com</a>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label">VK:</span>
+                <a class="contact-item" href="https://vk.com/helgamih" target="_blank">helgamih</a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="https://vk.com/helgamih" target="_blank" class="cta-btn">Написать мне</a>
+        </div>
+
+        <div class="footer-note">
+            © 2026 Ольга · Сделано вручную
+        </div>
+    </div>
+
+    <script>
+        // ===== ТЕМА =====
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'light') {
+            body.classList.add('light-theme');
+            themeToggle.textContent = 'Тёмная тема';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+            if (body.classList.contains('light-theme')) {
+                themeToggle.textContent = 'Тёмная тема';
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeToggle.textContent = 'Сменить тему';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // ===== ЛАЙК (только 1 раз, счётчик 0) =====
+        const likeBtn = document.getElementById('likeBtn');
+        const likeCount = document.getElementById('likeCount');
+
+        let liked = localStorage.getItem('liked') === 'true';
+        let count = parseInt(localStorage.getItem('likes')) || 0;
+
+        if (liked) {
+            likeBtn.classList.add('liked');
+            likeBtn.disabled = true;
+            likeBtn.style.cursor = 'default';
+        }
+
+        likeCount.textContent = count;
+
+        likeBtn.addEventListener('click', () => {
+            if (liked) return;
+
+            liked = true;
+            count++;
+            likeCount.textContent = count;
+            localStorage.setItem('liked', 'true');
+            localStorage.setItem('likes', count);
+
+            likeBtn.classList.add('liked');
+            likeBtn.disabled = true;
+            likeBtn.style.cursor = 'default';
+
+            likeBtn.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                likeBtn.style.transform = 'scale(1)';
+            }, 150);
+        });
+    </script>
+
+</body>
+</html>
